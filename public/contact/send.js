@@ -2,6 +2,9 @@
  const form=document.getElementById('audit-request')
  const send=form.querySelector('[type=submit]')
  const status=document.getElementById('form-status')
+ const thanks=document.getElementById('thanks')
+ thanks.querySelector('button').onclick=()=>thanks.close()
+ thanks.onclose=()=>{status.tabIndex=-1;status.focus({preventScroll:true})}
  let busy=false
 
  form.addEventListener('submit',async event=>{
@@ -23,11 +26,12 @@
    const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(data)})
    const result=await response.json()
    if(!response.ok||!result.ok)throw new Error(result.error||'Delivery could not be confirmed. Please try again.')
-   status.textContent='Thank you. Your request has been received. We’ll reply by email to confirm the date.'
-   send.textContent='Request sent'
+   status.textContent='Request sent. We’ll email you to confirm your date.'
+   send.hidden=true
+   thanks.showModal()
    form.querySelectorAll('input,textarea,button').forEach(el=>el.disabled=true)
   }catch(error){
-   status.textContent=error.message||'Delivery could not be confirmed. Your details are still here.'
+   status.textContent='We couldn’t confirm delivery. Please try again or send your request by email.'
    const fallback=document.createElement('button')
    fallback.type='button'
    fallback.textContent='Open a draft in your email app ↗'
