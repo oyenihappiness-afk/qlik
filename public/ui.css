@@ -1,0 +1,63 @@
+.pop,dialog{background:var(--background);color:var(--foreground);border:1px solid var(--border);padding:22px;box-shadow:0 12px 45px #0002;max-height:80dvh;overflow:auto}
+.pop{position:fixed;z-index:90;display:grid;gap:14px;width:min(330px,92vw)}
+.pop a:hover,summary:hover{color:var(--primary)}
+dialog{width:min(680px,94vw);margin:auto;text-align:center}
+dialog::backdrop{background:#0009}
+dialog h2,dialog p,dialog article{margin:16px 0}
+button,summary{cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;width:min(270px,70vw);gap:2px}
+.cal button{padding:6px 0}
+.cal button:disabled{opacity:.3;cursor:default}
+.cal button:enabled:hover,.cal .chosen{background:var(--primary);color:var(--primary-foreground)}
+.cursor-ew-resize{touch-action:pan-y}
+
+
+.case-grid{grid-template-columns:minmax(0,1fr);max-width:660px;margin-inline:auto;gap:56px}
+.case-grid article{min-width:0;text-align:center}
+.case-grid article>img,.case-grid .cursor-ew-resize{width:100%;max-height:440px;object-fit:contain;background:color-mix(in srgb,var(--foreground) 4%,var(--background))}
+.case-grid .cursor-ew-resize{aspect-ratio:3/2}
+.reference .cursor-ew-resize:has(img[src$="x-001.png"]),.reference .cursor-ew-resize:has(img[src$="x-002.png"]){max-width:410px;aspect-ratio:1/1.1;margin:auto}
+.reference .cursor-ew-resize:has(img[src$="x-006.png"]){aspect-ratio:2.15}
+.case-grid .cursor-ew-resize img{height:100%;width:100%;object-fit:contain}
+.case-grid .cursor-ew-resize .eyebrow{font-size:9px;letter-spacing:.15em;padding:4px 8px}
+.reference{text-align:center;padding:56px 22px;border-bottom:1px solid var(--border)}
+.reference h2{font-size:clamp(26px,3.2vw,40px);margin:12px auto 28px}
+.reference h3{margin:18px auto 8px;font-size:21px}
+.reference p{max-width:600px;margin:0 auto;line-height:1.65}
+.ref-link{display:inline-block;background:var(--primary);color:var(--primary-foreground);padding:14px 20px;margin:20px 4px 0;font-weight:bold}
+.letter-preview{margin:30px auto 0;width:min(100%,640px);box-shadow:0 6px 24px #0002;border:1px solid var(--border)}
+.case-expand {display:block;margin:12px auto 0;font-size:12px;color:var(--primary);font-weight:700}
+.case-expand:hover {text-decoration:underline}
+dialog.case-view {width:min(1100px,96vw);max-height:96dvh;padding:14px}
+.case-view button {display:block;margin:0 0 10px auto;padding:4px 10px}
+.case-view img {max-height:78dvh;object-fit:contain}
+.case-view .cursor-ew-resize img {height:100%;width:100%;object-fit:contain}
+.case-view .cursor-ew-resize {height:min(75dvh,60vw)}
+
+.case-view>img{width:auto;max-width:100%;height:auto;max-height:none;margin:auto}
+.case-grid:has(img[src$="x-007.png"]) article:first-child>img{max-height:420px}
+.author-letter{display:grid;grid-template-columns:minmax(0,700px) minmax(290px,360px);gap:clamp(28px,5vw,70px);justify-content:center;align-items:center;text-align:left}
+.letter-paper .letter-preview{width:100%;margin:0;background:white}
+.letter-details .ref-link{margin-inline:0}
+.letter-full{display:block;width:fit-content;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){
+.author-letter{grid-template-columns:minmax(0,660px);text-align:center}
+.letter-details{grid-row:1}
+.letter-full{margin-inline:auto}
+}
+
+.contact-section{padding:clamp(42px,6vw,88px) 20px}
+#audit-request{max-width:760px;margin:auto;font-size:17px}
+#audit-request label{display:block;text-align:left;font-weight:700;margin-top:26px}
+#audit-request label span{font-weight:400;font-size:.9em;color:var(--muted-foreground)}
+#audit-request input:not([type=hidden]),#audit-request textarea{display:block;font:inherit;font-weight:400;width:100%;border:1px solid var(--border);background:var(--background);padding:17px 19px;margin-top:9px;line-height:1.55;resize:vertical}
+#audit-request :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.date-panel{margin:40px auto 24px;padding:40px 0 18px;border-top:1px solid var(--border);text-align:center}
+.date-panel p{margin:16px auto;color:var(--muted-foreground)}
+.date-panel .cal{width:min(100%,460px);margin:26px auto;align-items:center;gap:4px}
+.date-panel .cal button{min-height:44px;padding:7px 0}
+.date-panel .cal strong{font-size:20px}
+.date-panel .cal small{padding:10px 0}
+#audit-request [type=submit]{width:100%;padding:22px;font-size:14px}
+#audit-request [type=submit]:disabled{opacity:.6;cursor:wait}
+#form-status:not(:empty){padding:15px;margin-bottom:16px;border:1px solid var(--border)}

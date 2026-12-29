@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link data-precedence="default" href="/assets/styles-t7KE9k7T.css" rel="stylesheet"/><link data-precedence="default" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet"/><title>Oyeniran Happiness — CEO | QLIK AUTHORS</title><meta content="Qlik Authors" name="author"/><meta content="Meet Oyeniran Happiness, CEO at QLIK AUTHORS. Learn about brand leadership &amp; author campaigns and their work with authors." name="description"/>
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<link rel="stylesheet" href="/ui.css"/><script defer src="/ui.js"></script></head><body><header class="sticky top-0 z-40 border-b border-border bg-background"><div class="mx-auto flex max-w-6xl items-center justify-center gap-6 px-6 py-4"><nav class="hidden items-center gap-8 md:flex"><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/">Home</a><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/services">Services</a><button class="eyebrow text-muted-foreground transition-colors hover:text-primary" type="button">Portfolio</button><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/authors">Our Authors</a><a aria-current="page" class="eyebrow text-muted-foreground transition-colors hover:text-primary eyebrow text-primary" data-status="active" href="/team">Our Team</a><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/contact">Contact</a></nav><button aria-label="Toggle dark mode" class="flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" type="button"><svg aria-hidden="true" class="lucide lucide-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button><button aria-label="Menu" class="md:hidden" type="button"><svg aria-hidden="true" class="lucide lucide-menu" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></header><main><!--$--><section class="relative isolate overflow-hidden px-6 min-h-[50vh] py-20 md:py-28" style="background-image:url(/assets/section-bg-DdcipxdX.jpg);background-size:cover;background-position:center;background-attachment:fixed"><div class="absolute inset-0 -z-10 bg-black/65"></div><div class="mx-auto max-w-4xl text-white"><a aria-current="page" class="inline-flex items-center gap-2 border-b border-current pb-1 text-sm transition-opacity hover:opacity-70 active" data-status="active" href="/team"><svg aria-hidden="true" class="lucide lucide-arrow-left" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Our Team</a><h1 class="mt-10 text-4xl md:text-6xl">Oyeniran Happiness</h1><p class="mt-5 text-lg">CEO</p></div></section><section class="px-6 bg-background text-foreground py-16 md:py-24"><div class="mx-auto max-w-6xl"><div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[40%_60%] md:gap-0"><div class="flex min-h-80 items-end justify-center border border-border bg-secondary md:min-h-[550px]"><img alt="Oyeniran Happiness, CEO" class="h-80 w-full object-cover object-top md:h-[550px]" height="1200" src="/__l5e/assets-v1/43e0f623-809c-493e-bacc-30df0129c9b1/oyeniran-happiness.jpg" width="900"/></div><div class="px-2 text-center md:px-12"><p class="text-sm uppercase text-primary">CEO</p><h2 class="mt-6 font-display text-3xl md:text-4xl">About <!-- -->Oyeniran</h2><div class="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground"><p>As CEO, Oyeniran Happiness leads the direction of QLIK AUTHORS and its work with authors.</p><p>With six years of experience, Oyeniran brings a broad view to the way the brand approaches book promotion. That means considering how an author is presented, what a campaign sets out to do and how the work fits together over time.</p><p>Oyeniran's leadership connects author relationships with the planning behind each campaign. The aim is to keep the team aligned around the book, the author's priorities and a clear sense of what progress should look like.</p><p>Across the process, the focus stays on thoughtful decisions and results that can be examined rather than promises that cannot be measured.</p></div></div></div></div></section><section class="px-6 bg-blue-section text-blue-section-foreground py-16 md:py-20"><div class="mx-auto max-w-6xl"><div class="mx-auto grid max-w-6xl grid-cols-1 gap-14 items-start text-center md:grid-cols-3 md:gap-8"><div class="flex flex-col items-center"><h2 class="font-display mb-6 text-xl italic">Experience</h2><div class="relative inline-block border border-blue-section-foreground px-8 py-5 pt-10"><span class="font-display absolute -top-7 left-1/2 -translate-x-1/2 bg-blue-section px-4 text-5xl font-bold leading-none">6</span><p class="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-blue-section-foreground">Years of expertise</p></div></div><div class="flex flex-col items-center border-blue-section-foreground/20 px-2 md:border-x"><h2 class="font-display mb-6 text-xl italic">Focus</h2><div class="relative"><div aria-hidden="true" class="absolute -inset-2 translate-x-1 translate-y-1 border border-blue-section-foreground/30"></div><div class="relative border border-blue-section-foreground bg-blue-section px-5 py-4"><p class="text-lg leading-relaxed text-blue-section-foreground">Brand leadership &amp; author campaigns</p></div></div></div><div class="flex flex-col items-center"><h2 class="font-display mb-6 text-xl italic">At QLIK AUTHORS</h2><ul class="space-y-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-section-foreground"><li class="flex flex-col items-center"><span>Brand direction</span><span aria-hidden="true" class="mt-2 h-px w-8 bg-blue-section-foreground"></span></li><li class="flex flex-col items-center"><span>Author partnerships</span><span aria-hidden="true" class="mt-2 h-px w-8 bg-blue-section-foreground"></span></li><li class="flex flex-col items-center"><span>Campaign oversight</span><span aria-hidden="true" class="mt-2 h-px w-8 bg-blue-section-foreground"></span></li></ul></div></div></div></section><section class="px-6 bg-background text-foreground py-16 md:py-20"><div class="mx-auto max-w-6xl"><h2 class="font-display text-3xl">Get in touch</h2><div class="mt-8"><a class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-auto min-h-11 whitespace-normal px-6 py-3" href="mailto:hello@ledgerandlight.co?subject=For%20Oyeniran%20Happiness"><svg aria-hidden="true" class="lucide lucide-mail" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg> Contact <!-- -->Oyeniran Happiness</a></div></div></section><section class="px-6 bg-blue-section text-blue-section-foreground py-16 md:py-24"><div class="mx-auto max-w-6xl"><header class="mx-auto mb-12 max-w-2xl"><h2 class="rule-center font-display text-3xl md:text-4xl">One agency, five reader markets</h2><p class="mt-6 text-base leading-relaxed opacity-90">One team of specialists, five language regions — we position your book where its readers already are.</p></header><div class="mx-auto max-w-6xl overflow-x-auto"><div class="min-w-[640px]"><svg aria-label="Map of the cities we reach across French, Spanish, German, Italian and English reader markets" class="h-auto w-full text-blue-section-foreground" role="img" viewbox="0 0 1000 500"><rect fill="none" height="499" stroke="currentColor" stroke-opacity="0.4" width="999" x="0.5" y="0.5"></rect><line stroke="currentColor" stroke-opacity="0.12" x1="83.33333333333333" x2="83.33333333333333" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="166.66666666666666" x2="166.66666666666666" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="250" x2="250" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="333.3333333333333" x2="333.3333333333333" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="416.66666666666663" x2="416.66666666666663" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="500" x2="500" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="583.3333333333333" x2="583.3333333333333" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="666.6666666666666" x2="666.6666666666666" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="750" x2="750" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="833.3333333333333" x2="833.3333333333333" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="916.6666666666666" x2="916.6666666666666" y1="0" y2="500"></line><line stroke="currentColor" stroke-opacity="0.12" x1="0" x2="1000" y1="83.33333333333333" y2="83.33333333333333"></line><line stroke="currentColor" stroke-opacity="0.12" x1="0" x2="1000" y1="166.66666666666666" y2="166.66666666666666"></line><line stroke="currentColor" stroke-dasharray="6 6" stroke-opacity="0.35" x1="0" x2="1000" y1="250" y2="250"></line><line stroke="currentColor" stroke-opacity="0.12" x1="0" x2="1000" y1="333.3333333333333" y2="333.3333333333333"></line><line stroke="currentColor" stroke-opacity="0.12" x1="0" x2="1000" y1="416.66666666666663" y2="416.66666666666663"></line><path d="M430.58620689655174,85.41666666666667 Q434.8620689655172,63.278735632183924 439.13793103448273,96.41666666666667" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q303.9655172413793,2.106321839080465 177.34482758620692,110.41666666666666" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q424.4310344827586,62.339080459770116 418.2758620689655,131.66666666666669" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q303.1034482758621,1.6752873563218458 175.62068965517244,280.37500000000006" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q259.89655172413796,-19.92816091954022 89.20689655172416,219.04166666666666" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q453.91379310344826,49.50287356321839 477.2413793103448,81.16666666666666" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q459.0344827586207,51.19252873563218 487.4827586206897,99.16666666666666" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q452.36206896551727,54.52873563218391 474.1379310344828,125.41666666666667" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q446.65517241379314,57.38218390804599 462.7241379310345,110.58333333333333" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q303.2241379310345,1.735632183908045 175.86206896551724,130.41666666666666" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><path d="M430.58620689655174,85.41666666666667 Q691.5,-65.04022988505746 952.4137931034483,441.12500000000006" fill="none" stroke="currentColor" stroke-dasharray="3 5" stroke-opacity="0.45"></path><g><line stroke="currentColor" stroke-opacity="0.7" x1="439.13793103448273" x2="249.13793103448273" y1="96.41666666666667" y2="76.41666666666667"></line><rect fill="currentColor" height="10" width="10" x="434.13793103448273" y="91.41666666666667"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="428.13793103448273" y="85.41666666666667"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="105" x="196.63793103448273" y="62.41666666666667"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="249.13793103448273" y="80.41666666666667">FR<!-- --> · <!-- -->Paris</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="177.34482758620692" x2="117.34482758620692" y1="110.41666666666666" y2="50.41666666666666"></line><rect fill="currentColor" height="10" width="10" x="172.34482758620692" y="105.41666666666666"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="166.34482758620692" y="99.41666666666666"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="132" x="51.34482758620692" y="36.41666666666666"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="117.34482758620692" y="54.41666666666666">FR<!-- --> · <!-- -->Montréal</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="418.2758620689655" x2="268.2758620689655" y1="131.66666666666669" y2="191.66666666666669"></line><rect fill="currentColor" height="10" width="10" x="413.2758620689655" y="126.66666666666669"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="407.2758620689655" y="120.66666666666669"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="114" x="211.27586206896552" y="177.66666666666669"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="268.2758620689655" y="195.66666666666669">ES<!-- --> · <!-- -->Madrid</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="175.62068965517244" x2="175.62068965517244" y1="280.37500000000006" y2="330.37500000000006"></line><rect fill="currentColor" height="10" width="10" x="170.62068965517244" y="275.37500000000006"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="164.62068965517244" y="269.37500000000006"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="114" x="118.62068965517244" y="316.37500000000006"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="175.62068965517244" y="334.37500000000006">ES<!-- --> · <!-- -->Bogotá</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="89.20689655172416" x2="129.20689655172416" y1="219.04166666666666" y2="274.04166666666663"></line><rect fill="currentColor" height="10" width="10" x="84.20689655172416" y="214.04166666666666"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="78.20689655172416" y="208.04166666666666"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="204" x="27.206896551724157" y="260.04166666666663"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="129.20689655172416" y="278.04166666666663">ES<!-- --> · <!-- -->Ciudad de México</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="477.2413793103448" x2="607.2413793103449" y1="81.16666666666666" y2="21.166666666666657"></line><rect fill="currentColor" height="10" width="10" x="472.2413793103448" y="76.16666666666666"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="466.2413793103448" y="70.16666666666666"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="114" x="550.2413793103449" y="7.166666666666657"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="607.2413793103449" y="25.166666666666657">DE<!-- --> · <!-- -->Berlin</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="487.4827586206897" x2="657.4827586206898" y1="99.16666666666666" y2="109.16666666666666"></line><rect fill="currentColor" height="10" width="10" x="482.4827586206897" y="94.16666666666666"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="476.4827586206897" y="88.16666666666666"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="96" x="609.4827586206898" y="95.16666666666666"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="657.4827586206898" y="113.16666666666666">DE<!-- --> · <!-- -->Wien</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="474.1379310344828" x2="624.1379310344828" y1="125.41666666666667" y2="185.41666666666669"></line><rect fill="currentColor" height="10" width="10" x="469.1379310344828" y="120.41666666666667"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="463.1379310344828" y="114.41666666666667"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="96" x="576.1379310344828" y="171.41666666666669"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="624.1379310344828" y="189.41666666666669">IT<!-- --> · <!-- -->Roma</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="462.7241379310345" x2="432.7241379310345" y1="110.58333333333333" y2="240.58333333333331"></line><rect fill="currentColor" height="10" width="10" x="457.7241379310345" y="105.58333333333333"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="451.7241379310345" y="99.58333333333333"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="114" x="375.7241379310345" y="226.58333333333331"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="432.7241379310345" y="244.58333333333331">IT<!-- --> · <!-- -->Milano</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="430.58620689655174" x2="390.58620689655174" y1="85.41666666666667" y2="10.416666666666671"></line><rect fill="currentColor" height="10" width="10" x="425.58620689655174" y="80.41666666666667"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="419.58620689655174" y="74.41666666666667"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="114" x="333.58620689655174" y="-3.5833333333333286"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="390.58620689655174" y="14.416666666666671">EN<!-- --> · <!-- -->London</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="175.86206896551724" x2="85.86206896551724" y1="130.41666666666666" y2="170.41666666666666"></line><rect fill="currentColor" height="10" width="10" x="170.86206896551724" y="125.41666666666666"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="164.86206896551724" y="119.41666666666666"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="132" x="19.86206896551724" y="156.41666666666666"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="85.86206896551724" y="174.41666666666666">EN<!-- --> · <!-- -->New York</text></g><g><line stroke="currentColor" stroke-opacity="0.7" x1="952.4137931034483" x2="862.4137931034483" y1="441.12500000000006" y2="381.12500000000006"></line><rect fill="currentColor" height="10" width="10" x="947.4137931034483" y="436.12500000000006"></rect><rect fill="none" height="22" stroke="currentColor" stroke-opacity="0.5" width="22" x="941.4137931034483" y="430.12500000000006"></rect><rect class="fill-blue-section" height="26" stroke="currentColor" width="114" x="805.4137931034483" y="367.12500000000006"></rect><text fill="currentColor" font-size="12" letter-spacing="1.5" style="text-transform:uppercase" text-anchor="middle" x="862.4137931034483" y="385.12500000000006">EN<!-- --> · <!-- -->Sydney</text></g></svg></div></div><p class="mx-auto mt-10 max-w-xl text-sm leading-relaxed opacity-80">Every campaign is adapted to the language and buying habits of the region you choose — pick one, or all five.</p></div></section><!--/$--></main><footer class="border-t border-border bg-background px-6 py-14"><div class="mx-auto max-w-6xl"><p class="font-display text-lg">QLIK  AUTHORS</p><p class="mt-3 text-sm text-muted-foreground">Book promotion and author branding.</p><nav class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3"><a class="eyebrow text-muted-foreground hover:text-primary" href="/">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/services">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/portfolio">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/authors">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/contact">
+</a></nav><nav class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2"><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/listopia">
+</a><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/sales-rank">
+</a><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/kindle-optimization">
+</a><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/author-profile">
+</a></nav><div class="mt-8 flex justify-center gap-4"><a aria-label="Facebook" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="https://www.facebook.com/profile.php?id=61568923584239" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-facebook" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a aria-label="Instagram" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="https://www.instagram.com/qlik_authors/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-instagram" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a aria-label="Gmail" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="mailto:qlikauthors@gmail.com" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-mail" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg></a><a aria-label="TikTok" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="https://www.tiktok.com/@qlik_authors" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-music2 lucide-music-2" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="18" r="4"></circle><path d="M12 18V2l7 4"></path></svg></a></div><p class="mt-10 text-xs text-muted-foreground">© <!-- -->2026<!-- --> QLIK All rights reserved.</p></div></footer><div class="hidden" id="google_translate_element"></div><div class="fixed bottom-6 left-6 z-50 flex flex-col items-start gap-3"><div class="flex flex-col gap-3"><button aria-label="Translate this site" class="flex h-12 w-12 items-center justify-center border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" type="button"><svg aria-hidden="true" class="lucide lucide-languages" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button></div></div><div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"><a aria-label="Chat on WhatsApp" class="flex h-12 w-12 items-center justify-center border border-primary bg-primary text-primary-foreground transition-opacity hover:opacity-85" href="https://wa.me/15145657410" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-message-circle" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg></a><button aria-label="Open FAQ" class="flex h-12 w-12 items-center justify-center border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" type="button"><svg aria-hidden="true" class="lucide lucide-circle-question-mark" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></button></div>
+
+
+</body></html>
