@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link data-precedence="default" href="/assets/styles-t7KE9k7T.css" rel="stylesheet"/><link data-precedence="default" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet"/><title>Qlik Authors — Book Promotion &amp; Author Branding</title><meta content="Qlik Authors" name="author"/><meta content="We promote books and build author brands with documented before-and-after results: rank, Listopia placement, Kindle pages and author profiles." name="description"/>
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<link rel="stylesheet" href="/ui.css"/><script defer src="/ui.js"></script><script defer src="/hero-motion.js"></script></head><body><header class="sticky top-0 z-40 border-b border-border bg-background"><div class="mx-auto flex max-w-6xl items-center justify-center gap-6 px-6 py-4"><nav class="hidden items-center gap-8 md:flex"><a aria-current="page" class="eyebrow text-muted-foreground transition-colors hover:text-primary eyebrow text-primary" data-status="active" href="/">Home</a><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/services">Services</a><button class="eyebrow text-muted-foreground transition-colors hover:text-primary" type="button">Portfolio</button><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/authors">Our Authors</a><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/team">Our Team</a><a class="eyebrow text-muted-foreground transition-colors hover:text-primary" href="/contact">Contact</a></nav><button aria-label="Toggle dark mode" class="flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" type="button"><svg aria-hidden="true" class="lucide lucide-moon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button><button aria-label="Menu" class="md:hidden" type="button"><svg aria-hidden="true" class="lucide lucide-menu" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></header><main><!--$--><section class="relative isolate flex min-h-[82vh] items-center justify-center overflow-hidden px-6"><img alt="An author's book promotion desk: a hardcover novel beside a laptop showing a bestseller chart" class="absolute inset-0 -z-20 h-full w-full object-cover" height="1104" src="/assets/hero-U3GX025p.jpg" width="1600"/><div class="absolute inset-0 -z-10 bg-black/60"></div><div class="mx-auto max-w-3xl py-28 text-white"><h1 class="text-4xl leading-tight md:text-6xl">Your book is finished. Now make the world find it.</h1><p class="mx-auto mt-8 max-w-xl text-base leading-relaxed opacity-90">We rebuild the pages readers actually see, retail listings, Listopia placement, rank momentum and the author profile behind it all, and we show you the before and after for every single change.</p><div class="mt-10 flex flex-wrap justify-center gap-4"><a class="border border-white bg-white px-8 py-4 eyebrow text-black transition-colors hover:bg-transparent hover:text-white" href="/portfolio">See the evidence</a><a class="border border-white px-8 py-4 eyebrow text-white transition-colors hover:bg-white hover:text-black" href="/contact">Book a call</a></div></div></section><section class="relative isolate overflow-hidden px-6 py-28 md:py-40" style="background-image:url(/assets/section-bg-DdcipxdX.jpg);background-size:cover;background-position:center;background-attachment:fixed"><div class="absolute inset-0 -z-10 bg-black/65"></div><div class="mx-auto max-w-4xl text-white"><h2 class="rule-center text-3xl md:text-4xl">Three hundred and eleven campaigns. Every one documented.</h2><p class="mx-auto mt-8 max-w-2xl text-base leading-relaxed opacity-90">No dashboards full of numbers nobody checks. A screenshot of your page before we touched it, a screenshot after, and a plain sentence explaining what changed.</p></div></section><section class="px-6 py-20 md:py-28 bg-background text-foreground"><div class="mx-auto max-w-6xl"><header class="mx-auto mb-12 max-w-2xl"><h2 class="rule-center text-3xl md:text-4xl">Five disciplines, one campaign</h2><p class="mt-6 text-base leading-relaxed text-muted-foreground">Each one exists because a book failed for the lack of it.</p></header><div class="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3"><a class="bg-background p-10 transition-colors hover:bg-primary hover:text-primary-foreground" href="/portfolio/listopia"><h3 class="font-display text-xl">Listopia</h3><p class="mt-4 text-sm leading-relaxed opacity-80">Listopia lists are where Goodreads readers browse before they buy. We place a title on the right lists, move it up the v<!-- -->…</p></a><a class="bg-background p-10 transition-colors hover:bg-primary hover:text-primary-foreground" href="/portfolio/sales-rank"><h3 class="font-display text-xl">Sales Rank</h3><p class="mt-4 text-sm leading-relaxed opacity-80">Sales rank is a momentum score, not a vanity number. We time reviews, ads and price movement so the rank climbs on a cur<!-- -->…</p></a><a class="bg-background p-10 transition-colors hover:bg-primary hover:text-primary-foreground" href="/portfolio/kindle-optimization"><h3 class="font-display text-xl">Kindle Optimization</h3><p class="mt-4 text-sm leading-relaxed opacity-80">The Kindle detail page is the whole shop window. We rewrite the copy, rebuild the keyword set, fix the categories and re<!-- -->…</p></a><a class="bg-background p-10 transition-colors hover:bg-primary hover:text-primary-foreground" href="/portfolio/author-profile"><h3 class="font-display text-xl">Author Profile</h3><p class="mt-4 text-sm leading-relaxed opacity-80">Readers who like one book go looking for the author. The profile decides whether they find a career or a dead end.<!-- -->…</p></a><a class="bg-background p-10 transition-colors hover:bg-primary hover:text-primary-foreground" href="/portfolio/email-marketing"><h3 class="font-display text-xl">Email Marketing</h3><p class="mt-4 text-sm leading-relaxed opacity-80">Reader-first emails that introduce a book, support a launch and keep an author’s work in view.</p></a></div></div></section><section class="px-6 py-20 md:py-28 bg-blue-section text-blue-section-foreground"><div class="mx-auto max-w-6xl"><header class="mx-auto mb-12 max-w-2xl"><h2 class="rule-center text-3xl md:text-4xl">What a campaign moves</h2></header><div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4"><div><p class="font-display text-5xl">311</p><p class="eyebrow mt-4 opacity-80">Campaigns delivered</p></div><div><p class="font-display text-5xl">94%</p><p class="eyebrow mt-4 opacity-80">Reach top 3 in a category</p></div><div><p class="font-display text-5xl">6.4x</p><p class="eyebrow mt-4 opacity-80">MEDIAN DISCOVERY TRAFFIC</p></div><div><p class="font-display text-5xl">11 yrs</p><p class="eyebrow mt-4 opacity-80">Doing only this</p></div></div></div></section><section class="px-6 py-20 md:py-28 bg-background text-foreground"><div class="mx-auto max-w-6xl"><header class="mx-auto mb-12 max-w-2xl"><h2 class="rule-center text-3xl md:text-4xl">They wrote it. We made it visible.</h2><p class="mt-6 text-base leading-relaxed text-muted-foreground">A few sentences from the desks we have worked on.</p></header><div class="grid gap-px bg-border md:grid-cols-3"><blockquote class="bg-background p-10"><p class="font-display text-lg italic leading-relaxed">“<!-- -->They did not promise me a number. They showed me the page, told me what was wrong with it, and fixed it.<!-- -->”</p><footer class="eyebrow mt-6 text-primary">DAISY STYLES</footer></blockquote><blockquote class="bg-background p-10"><p class="font-display text-lg italic leading-relaxed">“<!-- -->Four weeks in, my publisher asked me who was running my campaign. That was the moment.<!-- -->”</p><footer class="eyebrow mt-6 text-primary">RICK MURCER</footer></blockquote><blockquote class="bg-background p-10"><p class="font-display text-lg italic leading-relaxed">“<!-- -->The work was unglamorous and completely effective. Metadata, categories, patience.<!-- -->”</p><footer class="eyebrow mt-6 text-primary">JOHN ELLSWORTH</footer></blockquote></div><div class="mt-12"><a class="inline-block border border-primary px-8 py-4 eyebrow text-primary transition-colors hover:bg-primary hover:text-primary-foreground" href="/authors">Meet our authors</a></div></div></section><section class="px-6 py-20 md:py-28 bg-blue-section text-blue-section-foreground"><div class="mx-auto max-w-6xl"><header class="mx-auto mb-12 max-w-2xl"><h2 class="rule-center text-3xl md:text-4xl">Tell us the title. We will audit it free.</h2><p class="mt-6 text-base leading-relaxed opacity-90">Send the retail link and we will send back what is wrong with the page and what we would do about it.</p></header><a class="inline-block border border-blue-section-foreground px-8 py-4 eyebrow text-blue-section-foreground transition-colors hover:bg-blue-section-foreground hover:text-blue-section" href="/contact">Start my campaign</a></div></section><!--/$--></main><footer class="border-t border-border bg-background px-6 py-14"><div class="mx-auto max-w-6xl"><p class="font-display text-lg">QLIK  AUTHORS</p><p class="mt-3 text-sm text-muted-foreground">Book promotion and author branding.</p><nav class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3"><a aria-current="page" class="eyebrow text-muted-foreground hover:text-primary active" data-status="active" href="/">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/services">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/portfolio">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/authors">
+</a><a class="eyebrow text-muted-foreground hover:text-primary" href="/contact">
+</a></nav><nav class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2"><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/listopia">
+</a><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/sales-rank">
+</a><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/kindle-optimization">
+</a><a class="text-xs text-muted-foreground hover:text-primary" href="/portfolio/author-profile">
+</a></nav><div class="mt-8 flex justify-center gap-4"><a aria-label="Facebook" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="https://www.facebook.com/profile.php?id=61568923584239" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-facebook" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a aria-label="Instagram" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="https://www.instagram.com/qlik_authors/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-instagram" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a aria-label="Gmail" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="mailto:qlikauthors@gmail.com" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-mail" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect height="16" rx="2" width="20" x="2" y="4"></rect></svg></a><a aria-label="TikTok" class="flex h-11 w-11 items-center justify-center border border-border text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" href="https://www.tiktok.com/@qlik_authors" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-music2 lucide-music-2" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="18" r="4"></circle><path d="M12 18V2l7 4"></path></svg></a></div><p class="mt-10 text-xs text-muted-foreground">© <!-- -->2026<!-- --> QLIK All rights reserved.</p></div></footer><div class="hidden" id="google_translate_element"></div><div class="fixed bottom-6 left-6 z-50 flex flex-col items-start gap-3"><div class="flex flex-col gap-3"><button aria-label="Translate this site" class="flex h-12 w-12 items-center justify-center border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" type="button"><svg aria-hidden="true" class="lucide lucide-languages" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button></div></div><div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"><a aria-label="Chat on WhatsApp" class="flex h-12 w-12 items-center justify-center border border-primary bg-primary text-primary-foreground transition-opacity hover:opacity-85" href="https://wa.me/15145657410" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="lucide lucide-message-circle" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg></a><button aria-label="Open FAQ" class="flex h-12 w-12 items-center justify-center border border-border bg-background text-foreground transition-colors hover:bg-primary hover:text-primary-foreground" type="button"><svg aria-hidden="true" class="lucide lucide-circle-question-mark" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></button></div>
+
+
+</body></html>
