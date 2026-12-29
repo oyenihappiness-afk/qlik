@@ -54,23 +54,54 @@ dialog.onclick=e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }
 const names={en:'English',fr:'Français',es:'Español',de:'Deutsch',it:'Italiano',pt:'Português',nl:'Nederlands',pl:'Polski',ja:'日本語'}
-const zones={
- fr:'Paris Monaco Cayenne Martinique Guadeloupe Reunion Tahiti Dakar Abidjan Bamako Kinshasa Douala Brazzaville Libreville Lome Niamey Ouagadougou',
- es:'Madrid Canary Ceuta Mexico_City Tijuana Monterrey Chihuahua Cancun Merida Bogota Lima Santiago Buenos_Aires Cordoba Montevideo Caracas La_Paz Guayaquil Havana San_Juan Santo_Domingo El_Salvador Guatemala Panama Managua Costa_Rica Tegucigalpa Asuncion',
- de:'Berlin Vienna Busingen',it:'Rome Vatican San_Marino',pt:'Lisbon Azores Madeira Sao_Paulo Fortaleza Manaus Belem Bahia Recife Cuiaba Porto_Velho Maceio Natal Luanda Maputo',nl:'Amsterdam Paramaribo',pl:'Warsaw',ja:'Tokyo'
-}
 const key='qlik-language'
-function detect(){
- const city=Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').pop()
- const preferred=(navigator.languages||[navigator.language]).map(l=>l.split('-')[0]).find(l=>Object.hasOwn(names,l))
- const local=Object.keys(zones).find(l=>zones[l].split(' ').includes(city))
- const region=new Intl.Locale(navigator.language).region
- const regional={FR:'fr',DE:'de',AT:'de',ES:'es',MX:'es',AR:'es',IT:'it',BR:'pt',PT:'pt',NL:'nl',PL:'pl',JP:'ja'}[region]
- return local||(preferred!=='en'&&preferred)||regional||preferred||'en'
+const countryKey='qlik-country-v1'
+const byCountry={}
+for(const [language,list] of Object.entries({
+ en:'US GB IE AU NZ NG GH KE UG ZM ZW ZA IN PK PH SG JM TT BB BS BZ BW NA RW SL GM LR MT FJ PG GG JE IM BM GY AG DM GD KN LC VC VI VG KY',
+ fr:'FR MC BJ BF CD CG CI GA GN ML NE SN TG RE GP MQ GF PF NC YT BL MF PM WF HT MG TD CF BI DJ KM',
+ es:'ES MX AR BO CL CO CR CU DO EC SV GQ GT HN NI PA PY PE PR UY VE',
+ de:'DE AT LI', it:'IT SM VA',pt:'PT BR AO MZ CV GW ST TL',nl:'NL SR AW CW SX BQ',pl:'PL',ja:'JP'
+}))for(const country of list.split(' '))byCountry[country]=[language]
+Object.assign(byCountry,{CA:['en','fr'],BE:['nl','fr','de'],CH:['de','fr','it'],LU:['fr','de'],CM:['fr','en'],VU:['fr','en'],SC:['en','fr'],MU:['en','fr'],AD:['es','fr']})
+const preferences=(navigator.languages?.length?navigator.languages:[navigator.language]).map(l=>l.split('-')[0].toLowerCase()).filter(l=>Object.hasOwn(names,l))
+function detect(country){
+ const options=byCountry[country]
+ if(options)return preferences.find(l=>options.includes(l))||options[0]
+ return preferences[0]||'en'
 }
-let saved
+function cachedCountry(){
+ try{
+  const entry=JSON.parse(sessionStorage.getItem(countryKey))
+  if(entry&&Date.now()-entry.at<1800000)return entry.country
+ }catch{}
+}
+let saved,country=cachedCountry(),pending
 try{saved=localStorage.getItem(key)}catch{}
-let lang=Object.hasOwn(names,saved)?saved:detect()
+if(!Object.hasOwn(names,saved))saved=null
+let lang=saved||detect(country)
+async function locate(){
+ if(saved||country||pending)return
+ const controller=new AbortController()
+ pending=controller
+ const timer=setTimeout(()=>controller.abort(),3500)
+ try{
+  const response=await fetch('https://api.country.is/',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
+  if(!response.ok)return
+  const code=(await response.json()).country
+  if(saved||controller.signal.aborted||!/^([A-Z]{2})$/.test(code))return
+  country=code
+  try{sessionStorage.setItem(countryKey,JSON.stringify({country,at:Date.now()}))}catch{}
+  if(lang!==detect(country)){
+   lang=detect(country)
+   update()
+   if(panel?.anchor===picker)for(const b of panel.querySelectorAll('.choices button'))b.setAttribute('aria-pressed',String(lang===b.lang))
+  }
+ }catch{}finally{
+  clearTimeout(timer)
+  if(pending===controller)pending=null
+ }
+}
 const dictionary=window.qlTranslations
 const records=new WeakMap()
 const norm=s=>s.trim().replace(/\s+/g,' ')
@@ -114,11 +145,13 @@ picker.onclick=e=>{
  panel=document.createElement('section')
  panel.className='pop languages'
  panel.anchor=picker
- panel.innerHTML='<h3>Choose your language</h3><div class="choices" translate="no"></div><button class="automatic">Automatic</button>'
+ panel.innerHTML='<h3>Choose your language</h3><div class="choices" translate="no"></div><button class="automatic">Automatic</button><small style="line-height:1.4">Automatic language uses your IP address to estimate your country through Country.is. Choose a language to turn this off.</small>'
  const select=code=>{
   try{if(code)localStorage.setItem(key,code);else localStorage.removeItem(key)}catch{}
   saved=code
-  lang=code||detect()
+  if(code){pending?.abort();pending=null}
+  lang=code||detect(country)
+  if(!code)locate()
   closePanel()
   update()
   picker.focus()
@@ -145,4 +178,5 @@ new MutationObserver(changes=>{
  }
 }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attributes})
 update()
+locate()
 })()
