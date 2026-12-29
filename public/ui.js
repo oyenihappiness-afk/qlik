@@ -3,7 +3,7 @@ const theme=()=>document.documentElement.classList.toggle('dark',localStorage.th
 theme()
 btn('Toggle dark mode').onclick=()=>{localStorage.theme=localStorage.theme==='dark'?'light':'dark';theme()}
 let panel
-function closePanel(){panel?.remove();panel=null}
+function closePanel(){if(panel?.classList.contains('languages'))panel.anchor.setAttribute('aria-expanded','false');panel?.remove();panel=null}
 document.addEventListener('click',e=>{if(!panel?.contains(e.target))closePanel()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()})
 function popup(b,html,position){
@@ -24,13 +24,6 @@ const links=["/portfolio/listopia", "/portfolio/sales-rank", "/portfolio/kindle-
 const menu=links.map(p=>'<a href="'+p+'">'+p.split('/').pop().replaceAll('-',' ').replace(/\b\w/g,x=>x.toUpperCase())+'</a>').join('')
 popup(one('header button'),'<a href="/portfolio">All portfolios</a>'+menu,'top:62px;left:50%;transform:translateX(-50%)')
 popup(btn('Menu'),'<a href="/">Home</a><a href="/services">Services</a><a href="/portfolio">Portfolio</a>'+menu+'<a href="/authors">Our Authors</a><a href="/team">Our Team</a><a href="/contact">Contact</a>','top:60px;right:4%')
-popup(btn('Open FAQ'),'<h3>Frequently asked questions</h3>'+[
-['What happens at the audit?','We review your retail page and outline the changes we recommend.'],
-['Do you guarantee sales?','Sales vary. Each campaign includes weekly evidence of the work.'],
-['Do you work with self-published authors?','Yes. We also work with publishers who can update retail metadata.'],
-['What do I need to start?','Bring your book links and set aside thirty minutes for the call.'],
-['How much does it cost?','We quote each title individually after a free audit.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<a class="eyebrow" href="/contact">Book a call →</a>','right:4%;bottom:82px')
-popup(btn('Translate this site'),'<h3>Translate this site</h3><p>Use the Translate command in your browser menu to choose a language on this private site.</p>','left:4%;bottom:82px')
 function compare(el){
  const cover=el.children[1],bar=el.lastElementChild
  cover.style.width='100%'
@@ -69,43 +62,28 @@ if(cal&&form){
  while(!work(selected))selected.setDate(selected.getDate()+1)
  let month=new Date(selected);month.setDate(1)
  function draw(){
+ const locale=document.documentElement.lang||'en'
+ const tr=window.qlText|| (s=>s)
  const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
  form.elements.preferred_date.value=iso(selected)
- one('#chosen-day',form).textContent='Requested date · '+selected.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
- cal.innerHTML='<div class="cal"><button type="button" aria-label="Previous month">‹</button><strong style="grid-column:span 5">'+month.toLocaleString('en-US',{month:'long',year:'numeric'})+'</strong><button type="button" aria-label="Next month">›</button>'+ 'Su Mo Tu We Th Fr Sa'.split(' ').map(s=>'<small>'+s+'</small>').join('')+'</div>'
+ one('#chosen-day',form).textContent=tr('Requested date')+' · '+selected.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+ cal.innerHTML='<div class="cal"><button type="button" aria-label="Previous month">‹</button><strong style="grid-column:span 5">'+month.toLocaleString('en-US',{month:'long',year:'numeric'})+'</strong><button type="button" aria-label="Next month">›</button>'+ Array.from({length:7},(_,i)=>'<small>'+new Date(2024,0,7+i).toLocaleDateString(locale,{weekday:'short'})+'</small>').join('')+'</div>'
  const grid=cal.firstChild
  grid.children[0].disabled=month<=today
  for(let i of [0,2])grid.children[i].onclick=()=>{month.setMonth(month.getMonth()+i-1);draw()}
  for(let i=0;i<month.getDay();i++)grid.append(document.createElement('span'))
  for(let i=1;i<=31;i++){
  let d=new Date(month);d.setDate(i);if(d.getMonth()!==month.getMonth())break
- let b=document.createElement('button');b.type='button';b.textContent=i;b.setAttribute('aria-label',d.toDateString());b.setAttribute('aria-pressed',String(+d===+selected));b.disabled=d<today||!work(d);if(+d===+selected)b.className='chosen'
+ let b=document.createElement('button');b.type='button';b.textContent=i;b.setAttribute('aria-label',d.toLocaleDateString(locale,{dateStyle:"full"}));b.setAttribute('aria-pressed',String(+d===+selected));b.disabled=d<today||!work(d);if(+d===+selected)b.className='chosen'
  b.onclick=()=>{selected=d;draw()};grid.append(b)
  }
  }
+ document.addEventListener("qlLanguage",draw)
  draw()
  const submit=one('[type=submit]',form)
  submit.disabled=false
 
 }
-const translateButton=btn('Translate this site'),showLanguages=translateButton.onclick
-const widget=one('#google_translate_element')
-let requested=false
-translateButton.onclick=e=>{
- showLanguages(e)
- if(panel?.anchor!==translateButton)return
- panel.append(widget)
- widget.classList.remove('hidden')
- if(!requested){
- requested=true
- window.loadLanguages=()=>new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},widget.id)
- const script=document.createElement('script')
- script.src='https://translate.google.com/translate_a/element.js?cb=loadLanguages'
- script.onerror=()=>requested=false
- document.head.append(script)
- }
-}
-
 for(const item of all('.case-grid article')){
  const media=item.querySelector('.cursor-ew-resize')||item.querySelector('img')
  const expand=document.createElement('button')

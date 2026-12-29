@@ -61,3 +61,26 @@ dialog.case-view {width:min(1100px,96vw);max-height:96dvh;padding:14px}
 #audit-request [type=submit]{width:100%;padding:22px;font-size:14px}
 #audit-request [type=submit]:disabled{opacity:.6;cursor:wait}
 #form-status:not(:empty){padding:15px;margin-bottom:16px;border:1px solid var(--border)}
+.languages{bottom:82px;left:clamp(12px,3vw,30px);max-height:calc(100dvh - 100px);gap:10px;padding:18px;border-radius:10px}
+.languages h3{font-size:1.15rem}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.languages button{padding:10px 8px;border-radius:5px;text-align:left;font-size:1rem}
+.languages button:hover,.languages button:focus-visible{background:var(--accent)}
+.languages button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.languages button[aria-pressed=true]::after{content:'✓';float:right}
+.languages .automatic{border:1px solid var(--border)}
+.author-faq{width:min(760px,94vw);text-align:left;border-radius:12px;max-height:86dvh;padding:0 clamp(18px,4vw,42px) 28px;overscroll-behavior:contain}
+.author-faq header{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--background);border-bottom:1px solid var(--border);padding:8px 0;z-index:1}
+.author-faq h2{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.2}
+.author-faq button{font-size:26px;flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent)}
+.author-faq details{border-bottom:1px solid var(--border)}
+.author-faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:1.08rem;font-weight:700;line-height:1.4;padding:18px 0}
+.author-faq summary::-webkit-details-marker{display:none}
+.author-faq summary::after{content:'+';color:var(--primary)}
+.author-faq details[open] summary::after{content:'−'}
+.author-faq details[open] summary{color:var(--primary)}
+.author-faq p{margin:0 0 22px;line-height:1.7;color:var(--muted-foreground)}
+.author-faq a{display:inline-block;margin-top:22px}
+body:has(.author-faq[open]){overflow:hidden}
+html:not([lang=en]) main{overflow-wrap:anywhere}
+html:not([lang=en]) .cal small{font-size:.72rem}
