@@ -20,7 +20,7 @@ function popup(b,html,position){
  document.body.append(panel)
  }
 }
-const links=["/portfolio/listopia", "/portfolio/sales-rank", "/portfolio/kindle-optimization", "/portfolio/author-profile", "/portfolio/email-marketing"]
+const links=["/portfolio/listopia", "/portfolio/sales-rank", "/portfolio/kindle-optimization", "/portfolio/author-profile", "/portfolio/email-marketing", "/portfolio/book-launch-services"]
 const menu=links.map(p=>'<a href="'+p+'">'+p.split('/').pop().replaceAll('-',' ').replace(/\b\w/g,x=>x.toUpperCase())+'</a>').join('')
 popup(one('header button'),'<a href="/portfolio">All portfolios</a>'+menu,'top:62px;left:50%;transform:translateX(-50%)')
 popup(btn('Menu'),'<a href="/">Home</a><a href="/services">Services</a><a href="/portfolio">Portfolio</a>'+menu+'<a href="/authors">Our Authors</a><a href="/team">Our Team</a><a href="/contact">Contact</a>','top:60px;right:4%')
@@ -105,3 +105,9 @@ for(const item of all('.case-grid article')){
   modal.showModal()
  }
 }
+
+document.addEventListener('play',event=>{
+ if(event.target.matches?.('.launch-work video')){
+  for(const clip of document.querySelectorAll('.launch-work video'))if(clip!==event.target)clip.pause()
+ }
+},true)
